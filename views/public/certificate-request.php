@@ -1,0 +1,6 @@
+<?php use EasyHelp\Core\{Url,View};?>
+<section class="hero"><div class="eyebrow">Public service</div><h1>Request a certificate</h1><p class="lede">Use fictional information only in this prototype.</p></section>
+<?php foreach($errors as$e):?><div class="alert alert--error"><?=View::escape($e)?></div><?php endforeach;?>
+<?php if($result):?><section class="notice"><h2>Request submitted</h2><p>Request: <strong><?=View::escape($result['request_number'])?></strong></p><p>Save this tracking token now; it is not stored in readable form:</p><code><?=View::escape($result['tracking_token'])?></code></section><?php endif;?>
+<form method="post" action="<?=Url::to('/certificate-request')?>" class="card form-grid"><input type="hidden" name="_token" value="<?=$csrf?>"><div class="field"><label>Certificate type<select name="certificate_type"><option>BIRTH</option><option>DEATH</option></select></label></div><?php foreach(['requester_name'=>'Your name','requester_email'=>'Email','requester_phone'=>'Phone','relationship_to_subject'=>'Relationship to subject','purpose'=>'Purpose']as$n=>$l):?><div class="field"><label><?=$l?><input name="<?=$n?>" <?=in_array($n,['requester_name','relationship_to_subject','purpose'])?'required':''?>></label></div><?php endforeach;?><button class="button">Submit request</button></form>
+

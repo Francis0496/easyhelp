@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+use EasyHelp\Core\Config;
+use EasyHelp\Core\View;
+
+$pageTitle = isset($title) ? $title . ' | ' . Config::get('app.name') : Config::get('app.name');
+$assetBase = rtrim((string) Config::get('app.base_path'), '/');
+$assetVersion = (string) filemtime(dirname(__DIR__, 2) . '/public/assets/css/app.css');
+?>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="EasyHelp secure civil registration workspace">
+    <title><?= View::escape($pageTitle) ?></title>
+    <link rel="stylesheet" href="<?= View::escape($assetBase) ?>/public/assets/css/app.css?v=<?= View::escape($assetVersion) ?>">
+</head>
+<body>
+    <?php require dirname(__DIR__) . '/components/navigation.php'; ?>
+    <main class="shell" id="main-content" tabindex="-1"><?= $content ?></main>
+    <footer class="site-footer">
+        <div class="shell site-footer__inner"><span><strong>EasyHelp secure workspace</strong></span><span>Authorized access and fictional demonstration data only.</span></div>
+    </footer>
+    <script src="<?= View::escape($assetBase) ?>/public/assets/js/app.js?v=<?= (string) filemtime(dirname(__DIR__, 2) . '/public/assets/js/app.js') ?>" defer></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Local configuration and secrets
+/config/local.php
+/.env
+/.env.*
+!/.env.example
+
+# Runtime data
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/sessions/*
+!/storage/sessions/.gitkeep
+/storage/temporary/*
+!/storage/temporary/.gitkeep
+/storage/certificates/*
+!/storage/certificates/.gitkeep
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Database runtime artifacts
+/database/backups/*
+!/database/backups/.gitkeep
+
+# Editor, operating-system, and test artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+/.idea/
+/.vscode/
+/.phpunit.result.cache
+/coverage/
+
+# Local development instructions and scratch notes
+/AGENTS.md
+/temporary.txt
