@@ -12,9 +12,10 @@ final class AuthService
     {
         $pdo = Database::connection();
         $query = $pdo->prepare(
-            'SELECT id,username,password_hash,first_name,last_name,status,locked_until
-             FROM users WHERE deleted_at IS NULL
-             AND (LOWER(username)=LOWER(:u) OR LOWER(email)=LOWER(:e)) LIMIT 1'
+            'SELECT u.id,u.username,u.password_hash,u.first_name,u.last_name,u.status,u.locked_until,
+                    e.id employment_profile_id,e.employment_status,e.employment_started_on,e.employment_ended_on,i.status institution_status
+             FROM users u LEFT JOIN user_employment_profiles e ON e.user_id=u.id LEFT JOIN institutions i ON i.id=e.institution_id
+             WHERE u.deleted_at IS NULL AND (LOWER(u.username)=LOWER(:u) OR LOWER(u.email)=LOWER(:e)) LIMIT 1'
         );
         $query->execute(['u' => trim($identifier), 'e' => trim($identifier)]);
         $user = $query->fetch();
@@ -25,7 +26,12 @@ final class AuthService
             $user = $query->fetch();
         }        $candidateHash = is_array($user) ? $user['password_hash'] : '$2y$10$cHpl4b/lWX8aD37s0XyhVOoXAWFIupZWJv.Mw2IQ28YkbnxxLN/bK';
         $passwordMatches = password_verify($password, $candidateHash);
-        $success = is_array($user) && $user['status'] === 'ACTIVE' && $passwordMatches;
+        $employmentValid = !is_array($user) || $user['employment_profile_id'] === null || (
+            $user['employment_status'] === 'ACTIVE' && $user['institution_status'] === 'ACTIVE'
+            && ($user['employment_started_on'] === null || $user['employment_started_on'] <= date('Y-m-d'))
+            && ($user['employment_ended_on'] === null || $user['employment_ended_on'] >= date('Y-m-d'))
+        );
+        $success = is_array($user) && $user['status'] === 'ACTIVE' && $employmentValid && $passwordMatches;
         $key = (string) Config::get('security.audit_hash_key', 'local-development-key');
         $attempt = $pdo->prepare(
             'INSERT INTO login_attempts(user_id,attempted_identifier_hash,ip_address_hash,user_agent_hash,was_successful,failure_reason)

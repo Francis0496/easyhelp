@@ -16,12 +16,14 @@ $assetVersion = (string) filemtime(dirname(__DIR__, 2) . '/public/assets/css/app
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="EasyHelp secure civil registration workspace">
     <title><?= View::escape($pageTitle) ?></title>
+    <link rel="icon" type="image/png" href="<?= View::escape($assetBase) ?>/public/assets/images/easyhelp-logo.png">
     <link rel="stylesheet" href="<?= View::escape($assetBase) ?>/public/assets/css/app.css?v=<?= View::escape($assetVersion) ?>">
+    <link rel="stylesheet" href="<?= View::escape($assetBase) ?>/public/assets/css/premium.css?v=<?= (string) filemtime(dirname(__DIR__, 2) . '/public/assets/css/premium.css') ?>">
 </head>
-<body>
+<body class="app-body app-body--workspace">
     <?php require dirname(__DIR__) . '/components/navigation.php'; ?>
     <main class="shell" id="main-content" tabindex="-1"><?= $content ?></main>
-    <footer class="site-footer">
+    <footer class="site-footer workspace-footer">
         <div class="shell site-footer__inner"><span><strong>EasyHelp secure workspace</strong></span><span>Authorized access and fictional demonstration data only.</span></div>
     </footer>
     <script src="<?= View::escape($assetBase) ?>/public/assets/js/app.js?v=<?= (string) filemtime(dirname(__DIR__, 2) . '/public/assets/js/app.js') ?>" defer></script>

@@ -26,9 +26,16 @@ final class PermissionService
             'districts' => $this->scope('user_districts', 'district_id', $userId),
             'health_facilities' => $this->scope('user_health_facilities', 'health_facility_id', $userId),
             'government_agencies' => $this->scope('user_government_agencies', 'government_agency_id', $userId),
+            'organizations' => $this->employmentOrganizations($userId),
         ];
     }
 
+    private function employmentOrganizations(int $userId): array
+    {
+        $statement = Database::connection()->prepare('SELECT institution_id FROM user_employment_profiles WHERE user_id=:id AND employment_status="ACTIVE"');
+        $statement->execute(['id' => $userId]);
+        return array_map('intval', $statement->fetchAll(\PDO::FETCH_COLUMN));
+    }
     private function scope(string $table, string $column, int $userId): array
     {
         $allowed = ['user_districts'=>'district_id','user_health_facilities'=>'health_facility_id','user_government_agencies'=>'government_agency_id'];

@@ -3,6 +3,25 @@
 All notable project changes are documented here.
 
 ## [Unreleased]
+- Completed Phase 18D allowlisted inline SVG icon system and workspace visual refinement.
+- Replaced sidebar letter markers with meaningful icons while retaining accessible visible labels.
+- Added icons to dashboard capabilities, key actions, certificate eligibility, mobile controls, and secure sign-out.
+- Added ten icon-system integration checks and confirmed 196 of 196 project regression checks pass.
+- Completed Phase 18C role-aware sidebar navigation, mobile drawer, dashboard capability translation, and certificate eligibility repair.
+- Replaced the authenticated horizontal menu with grouped permission-aware workspace navigation.
+- Added twelve sidebar and certificate experience integration checks.
+- Confirmed 186 of 186 project regression checks pass.
+- Completed Phase 18B platform UX audit and premium shared design foundation.
+- Added cohesive design tokens, premium authentication, protected-workspace identity, active navigation, refined forms, cards, tables, feedback states, responsive behavior, reduced motion, and print safeguards.
+- Added ten premium design integration checks and platform modernization documentation.
+- Confirmed 174 of 174 project regression checks pass.
+
+- Added the simplified EasyHelp shield-and-family brand mark to shared navigation and browser icons.
+- Completed Phase 18A organizational IAM foundation with departments, positions, individual employment profiles, organization administrators, login eligibility enforcement, and audit events.
+- Added a responsive, permission-protected organizational IAM administration workspace.
+- Added clean-install employment seeding and ten organizational IAM integration checks.
+- Expanded the schema to 42 tables and 115 foreign keys.
+- Confirmed 164 of 164 project regression checks pass.
 
 ## [1.1.0] — 23 July 2026
 

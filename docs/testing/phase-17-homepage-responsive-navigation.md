@@ -19,7 +19,7 @@ Phase 17 replaced the obsolete foundation page at `/` with a holistic platform h
 - Homepage and navigation integration test: 10 of 10 checks passed.
 - Desktop browser review confirmed all permitted navigation links, no document overflow, correct landmarks, and successful stylesheet/script loading.
 - Responsive rules explicitly collapse three-column services and capabilities to two and then one column.
-- The complete project regression passed 154 of 154 checks; the separate foundation runner passed seven checks.
+- The complete project regression passed 164 of 164 checks; the separate foundation runner passed seven checks.
 
 ## Prototype boundary
 

@@ -48,8 +48,10 @@ $test('Shared navigation is installed in both layouts', function () use ($root, 
         $assert(str_contains($text, 'id="main-content"'), 'Main landmark missing from ' . $layout);
     }
 });
-$test('Navigation includes a keyboard skip link', function () use ($navigation, $assert): void {
+$test('Navigation includes a keyboard skip link', function () use ($root, $navigation, $assert): void {
     $assert(str_contains($navigation, 'class="skip-link"'));
+    $assert(str_contains($navigation, 'easyhelp-logo.png'), 'Brand logo asset is not referenced');
+    $assert(is_file($root . '/public/assets/images/easyhelp-logo.png'), 'Brand logo asset is missing');
     $assert(str_contains($navigation, 'href="#main-content"'));
 });
 $test('Protected navigation is permission aware', function () use ($navigation, $assert): void {

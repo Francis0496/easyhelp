@@ -30,7 +30,7 @@ $tableCount = (int) $pdo->query(
     "SELECT COUNT(*) FROM information_schema.tables
      WHERE table_schema = DATABASE() AND table_type = 'BASE TABLE'"
 )->fetchColumn();
-$assert($tableCount === 38, 'Schema contains 38 base tables');
+$assert($tableCount === 42, 'Schema contains 42 base tables');
 
 $invalidTables = (int) $pdo->query(
     "SELECT COUNT(*) FROM information_schema.tables

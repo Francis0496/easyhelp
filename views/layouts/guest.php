@@ -16,9 +16,11 @@ $assetVersion = (string) filemtime(dirname(__DIR__, 2) . '/public/assets/css/app
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="EasyHelp civil registration management prototype">
     <title><?= View::escape($pageTitle) ?></title>
+    <link rel="icon" type="image/png" href="<?= View::escape($assetBase) ?>/public/assets/images/easyhelp-logo.png">
     <link rel="stylesheet" href="<?= View::escape($assetBase) ?>/public/assets/css/app.css?v=<?= View::escape($assetVersion) ?>">
+    <link rel="stylesheet" href="<?= View::escape($assetBase) ?>/public/assets/css/premium.css?v=<?= (string) filemtime(dirname(__DIR__, 2) . '/public/assets/css/premium.css') ?>">
 </head>
-<body>
+<body class="app-body app-body--public">
     <?php require dirname(__DIR__) . '/components/navigation.php'; ?>
     <main class="shell" id="main-content" tabindex="-1"><?= $content ?></main>
     <footer class="site-footer">

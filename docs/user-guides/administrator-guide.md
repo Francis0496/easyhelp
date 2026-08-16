@@ -16,6 +16,11 @@ Open `/admin/roles`. Grant the minimum permissions required. District, facility,
 
 Open `/admin/references` to maintain institutions, districts, chiefdoms, and health facilities. Reference identifiers are validated server-side.
 
+## Organizational IAM
+
+Open `/admin/iam` to create departments and positions, link each staff account to its organization, employee number, department, position, supervisor, dates, and employment status, and designate active staff as organization administrators. Role permissions remain separate from organization membership: assign both deliberately and apply least privilege.
+
+Employment status controls login eligibility. `ACTIVE` permits access; `ON_LEAVE` or `SUSPENDED` suspends the account; `TERMINATED` disables it. Only active employees of an organization can be designated as its administrator. All changes create audit evidence.
 ## API clients
 
 Open `/admin/api-clients`:

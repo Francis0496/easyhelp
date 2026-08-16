@@ -16,7 +16,7 @@ EasyHelp is a fictional academic prototype. It is not an official government ser
 ## Installation and data
 
 - [x] Schema and seed install successfully into an isolated empty MariaDB database.
-- [x] The clean schema contains 38 InnoDB/utf8mb4 tables and 102 foreign keys.
+- [x] The clean schema contains 42 InnoDB/utf8mb4 tables and 115 foreign keys.
 - [x] Seven roles, 37 permissions, and six API scopes are seeded.
 - [x] No citizens, civil records, certificates, API clients, or API tokens are seeded.
 - [x] The isolated validation database is removed after testing.

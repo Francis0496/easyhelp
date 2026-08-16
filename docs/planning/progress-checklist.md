@@ -1,6 +1,6 @@
 # EasyHelp Project Progress Checklist
 
-Last updated: 23 July 2026
+Last updated: 16 August 2026
 
 - [x] Phase 0 — Environment assessment and project planning
 - [x] Phase 1 — Project foundation
@@ -20,8 +20,12 @@ Last updated: 23 July 2026
 - [x] Phase 15 — Documentation and dissertation evidence
 - [x] Phase 16 — Final release preparation
 - [x] Phase 17 — Unified homepage and responsive navigation
+- [x] Phase 18A — Functional organizational identity foundation
+- [x] Phase 18B — Platform-wide UX audit and premium design foundation
+- [x] Phase 18C — Role-aware sidebar navigation and certificate interface repair
+- [x] Phase 18D — Unified SVG icon system and workspace visual refinement
 
-Overall phase completion: 18 of 18 phases (100%).
+Overall phase completion: 22 of 22 authorized phases (100%).
 
 ## Phase evidence summary
 
@@ -32,7 +36,7 @@ Overall phase completion: 18 of 18 phases (100%).
 - Framework-free configuration, bootstrap, PDO, routing, errors, shared layout, health endpoints, and foundation tests completed.
 
 ### Phase 2
-- 38-table InnoDB/utf8mb4 schema, 102 foreign keys, lookup seed, constraints, data dictionary, ERD, and clean-install tests completed.
+- 42-table InnoDB/utf8mb4 schema, 115 foreign keys, lookup seed, constraints, data dictionary, ERD, and clean-install tests completed.
 
 ### Phase 3
 - Secure authentication, sessions, CSRF, lockout, permissions, operational scopes, protected routes, and seven fictional accounts completed.
@@ -82,4 +86,33 @@ Overall phase completion: 18 of 18 phases (100%).
 - Mobile menu, skip link, focus styles, touch targets, reduced-motion support, and cache-versioned assets completed.
 - Responsive service, workflow, form, report, certificate, notification, and table safeguards completed.
 - Homepage and navigation checks passed 10 of 10.
-- Full regression passed 154 of 154; 161 checks passed including the foundation runner.
+- Full regression passed 196 of 196; 203 checks passed including the foundation runner.
+
+### Phase 18A
+- Multi-user organizational identity foundation implemented with departments, positions, employment profiles, supervisors, dates, and employment status.
+- Active organizational-administrator designations require active employment in the same institution.
+- Employment state and institution state are enforced during authentication; role permissions remain independently least-privileged.
+- IAM administration is permission-protected, CSRF-protected, validated, audited, and responsive.
+- Organizational IAM checks passed 10 of 10.
+- Full regression passed 196 of 196; 203 checks passed including the foundation runner.
+### Phase 18B
+- Public and protected platform surfaces audited across desktop and mobile layouts.
+- Shared premium design tokens and responsive component foundations completed.
+- Authentication, navigation, forms, cards, tables, badges, feedback states, footer, reduced motion, and print styling refined.
+- Signed-in identity, most-specific active navigation, and accessible table regions added.
+- Premium design checks passed 10 of 10.
+- Full regression passed 196 of 196; 203 checks passed including the foundation runner.
+### Phase 18C
+- Authenticated horizontal navigation replaced with grouped, permission-aware desktop sidebar and mobile drawer.
+- Signed-in identity, secure sign-out, active destination, overlay, close, and Escape behavior completed.
+- Dashboard permissions translated into plain-language capabilities while preserving technical evidence in a collapsed disclosure.
+- Certificate eligibility state repaired with explanation, workflow links, disabled impossible submission, and table empty states.
+- Sidebar and certificate experience checks passed 12 of 12.
+- Full regression passed 196 of 196; 203 checks passed including the foundation runner.
+### Phase 18D
+- Allowlisted, dependency-free inline SVG icon helper implemented with safe fallback and class-token validation.
+- Sidebar letter markers replaced with meaningful icons while retaining visible text labels.
+- Dashboard capabilities, actions, certificate eligibility, issue action, mobile controls, and secure sign-out iconized.
+- Desktop and 390-pixel mobile icon rendering verified without console errors or overflow.
+- Unified icon-system checks passed 10 of 10.
+- Full regression passed 196 of 196; 203 checks passed including the foundation runner.

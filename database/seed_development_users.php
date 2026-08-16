@@ -28,6 +28,13 @@ try {
   $uq=$pdo->prepare('SELECT id FROM users WHERE username=:username'); $uq->execute(['username'=>$username]); $uid=$uq->fetchColumn();
   $pdo->prepare('DELETE FROM user_roles WHERE user_id=:id')->execute(['id'=>$uid]);
   $pdo->prepare('INSERT INTO user_roles(user_id,role_id) VALUES(:uid,:rid)')->execute(['uid'=>$uid,'rid'=>$rid]);
+  if ($iid) {
+   $pdo->prepare('INSERT INTO user_employment_profiles
+    (user_id,institution_id,employee_number,employment_status,employment_started_on,created_by)
+    VALUES(:user,:institution,:employee,"ACTIVE",CURRENT_DATE,:actor)
+    ON DUPLICATE KEY UPDATE institution_id=VALUES(institution_id),employment_status="ACTIVE",employment_ended_on=NULL,updated_at=CURRENT_TIMESTAMP')
+    ->execute(['user'=>$uid,'institution'=>$iid,'employee'=>'DEMO-'.strtoupper(str_replace('.','-',$username)),'actor'=>$uid]);
+  }
  }
  $district=$pdo->query("SELECT id FROM districts WHERE code='WUR'")->fetchColumn();
  $user=$pdo->query("SELECT id FROM users WHERE username='district.registrar'")->fetchColumn();

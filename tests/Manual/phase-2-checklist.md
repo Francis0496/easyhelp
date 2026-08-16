@@ -3,7 +3,7 @@
 1. Start MariaDB in XAMPP.
 2. Import `database/schema.sql` through phpMyAdmin.
 3. Import `database/seed.sql`.
-4. Confirm `easyhelp_db` contains 38 tables.
+4. Confirm `easyhelp_db` contains 42 tables.
 5. Confirm all tables show InnoDB and `utf8mb4_unicode_ci`.
 6. Confirm the seed contains 5 districts, 7 roles, 37 permissions, and 6 API scopes.
 7. Confirm `users`, `citizens`, `birth_records`, `death_records`, `certificates`, `api_clients`, and `api_tokens` are empty.

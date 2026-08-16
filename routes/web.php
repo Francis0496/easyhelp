@@ -2,6 +2,7 @@
 declare(strict_types=1);
 use EasyHelp\Controllers\Admin\AdminController;
 use EasyHelp\Controllers\Admin\ApiClientController;
+use EasyHelp\Controllers\Admin\IamController;
 use EasyHelp\Controllers\AgencyController;
 use EasyHelp\Controllers\AuthController;
 use EasyHelp\Controllers\DashboardController;
@@ -19,7 +20,7 @@ use EasyHelp\Core\Router;
 use EasyHelp\Middleware\AuthMiddleware;
 use EasyHelp\Middleware\PermissionMiddleware;
 return static function(Router $router):void{
- $health=new HealthController();$home=new HomeController();$auth=new AuthController();$admin=new AdminController();$apiAdmin=new ApiClientController();
+ $health=new HealthController();$home=new HomeController();$auth=new AuthController();$admin=new AdminController();$apiAdmin=new ApiClientController();$iam=new IamController();
  $birth=new BirthController();
  $death=new DeathController();
  $citizen=new CitizenController();
@@ -39,6 +40,8 @@ return static function(Router $router):void{
  $router->get('/admin/roles',static function()use($admin){if(!PermissionMiddleware::handle('roles.manage'))return null;return $admin->roles();});
  $router->add('POST','/admin/roles/permissions',static function($r)use($admin){if(!PermissionMiddleware::handle('permissions.manage'))return null;$admin->rolePermissions($r);return null;});
  $router->get('/admin/references',static function()use($admin){if(!PermissionMiddleware::handle('institutions.manage'))return null;return $admin->references();});
+ $router->get('/admin/iam',static function()use($iam){if(!PermissionMiddleware::handle('institutions.manage'))return null;return $iam->index();});
+ $router->add('POST','/admin/iam',static function($r)use($iam){if(!PermissionMiddleware::handle('institutions.manage'))return null;$iam->store($r);return null;});
  $router->add('POST','/admin/references',static function($r)use($admin){if(!PermissionMiddleware::handle('institutions.manage'))return null;$admin->createReference($r);return null;});
  $router->get('/births',static function($r)use($birth){if(!PermissionMiddleware::handle('births.view'))return null;return $birth->index($r);});
  $router->get('/births/create',static function()use($birth){if(!PermissionMiddleware::handle('births.create'))return null;return $birth->create();});

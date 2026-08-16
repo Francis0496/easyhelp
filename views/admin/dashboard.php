@@ -5,5 +5,5 @@
 <section class="card"><h2><?= View::escape($label) ?></h2><p class="metric"><?= (int)$counts[$key] ?></p></section>
 <?php endforeach; ?>
 </div>
-<nav class="admin-actions"><a class="button" href="<?= Url::to('/admin/users') ?>">Manage users</a><a class="button" href="<?= Url::to('/admin/roles') ?>">Roles and permissions</a><a class="button" href="<?= Url::to('/admin/references') ?>">Institutions and locations</a></nav>
+<nav class="admin-actions"><a class="button" href="<?= Url::to('/admin/users') ?>">Manage users</a><a class="button" href="<?= Url::to('/admin/roles') ?>">Roles and permissions</a><a class="button" href="<?= Url::to('/admin/references') ?>">Institutions and locations</a><a class="button" href="<?= Url::to('/admin/iam') ?>">Organizational IAM</a></nav>
 

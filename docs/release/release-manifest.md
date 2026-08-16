@@ -1,6 +1,6 @@
-# EasyHelp v1.0.0 release manifest
+# EasyHelp current release manifest
 
-Prepared: 23 July 2026
+Prepared: 16 August 2026
 
 ## Include
 
@@ -22,9 +22,9 @@ These exclusions preserve developer instructions and machine/user-specific runti
 |---|---|
 | `bootstrap.php` | `567d1ba96e8490534565e1474983ed80428870096b722fa264f933142bb96f9c` |
 | `public/index.php` | `ec810bac4e0f5efb8a06517a93afbcb60e5eb4b41573caec882fd698cbe22f8a` |
-| `routes/web.php` | `e2fe60f8129acb66582ffd11b6393c808dd2071f2605689a44bfb2339acd8a6a` |
-| `routes/api.php` | `e2fe60f8129acb66582ffd11b6393c808dd2071f2605689a44bfb2339acd8a6a` |
-| `database/schema.sql` | `72dc84821dc18fb062374782bd141ba601463b6796037f6f13b3169c2a33eec1` |
+| `routes/web.php` | `af812a97f6c60598a5d2fc249870c0f6d422a07a2282074d2ff4f0d4cdb9724b` |
+| `routes/api.php` | `c4b5139823732251ea8c0c4d0327b08e54a39e5433cc1c99c0a512eed4b87e7e` |
+| `database/schema.sql` | `4edc96c2868c7eb99feb367ceeeaa9e2ef8dab3ee28e05591de56dd2530bf75d` |
 | `database/seed.sql` | `97a7801de364eed0d955dcdf88c747d0554879a4a7f3c180cd67e5378db50b7e` |
 
 Recompute hashes after modifying any listed file. This manifest documents source integrity; it is not a cryptographic signature or a substitute for a trusted distribution channel.

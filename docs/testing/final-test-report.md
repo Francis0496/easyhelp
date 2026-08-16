@@ -6,7 +6,7 @@ Testing combines PHP syntax checks, schema installation checks, service integrat
 
 ## Automated result
 
-At final release, 154 of 154 project regression checks passed. The separate seven-check foundation runner also passed, for 161 checks executed overall:
+At final release, 196 of 196 project regression checks passed. The separate seven-check foundation runner also passed, for 203 checks executed overall:
 
 | Area | Checks |
 | --- | ---: |
@@ -27,7 +27,11 @@ At final release, 154 of 154 project regression checks passed. The separate seve
 | Security hardening | 9 |
 | Release readiness | 10 |
 | Homepage and responsive navigation | 10 |
-| Total | 154 |
+| Organizational IAM | 10 |
+| Premium design foundation | 10 |
+| Sidebar and certificate experience | 12 |
+| Unified SVG icon system | 10 |
+| Total | 196 |
 
 ## Browser result
 

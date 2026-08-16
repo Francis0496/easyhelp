@@ -18,6 +18,7 @@ Apache rewrites application requests to `public/index.php`. Bootstrap loads conf
 
 - Authentication: password hashes, sessions, lockout, CSRF, permission and assignment scope.
 - Administration: users, roles, permissions, institutions, locations, facilities, and API clients.
+- Organizational IAM: departments, positions, employment status, institution membership, supervisors, and organization-administrator designations.
 - Registration: facility notification, district acceptance, national decision, citizen linking, and approval history.
 - Certificates: issue, print, verify, revoke, reissue, and public request tracking.
 - Interoperability: restricted agency portal and scoped REST API v1.
