@@ -3,6 +3,10 @@
 All notable project changes are documented here.
 
 ## [Unreleased]
+- Completed Phase 18E guided birth, death, and citizen interface redesign.
+- Added structured forms, required-field guidance, workflow progress, role-aware actions, list summaries, filters, status badges, duplicate review, relationships, linked records, and empty states.
+- Preserved all field names, workflow transitions, permission checks, and decision values.
+- Added fourteen civil-registration interface checks and confirmed 210 of 210 project regression checks pass.
 - Completed Phase 18D allowlisted inline SVG icon system and workspace visual refinement.
 - Replaced sidebar letter markers with meaningful icons while retaining accessible visible labels.
 - Added icons to dashboard capabilities, key actions, certificate eligibility, mobile controls, and secure sign-out.

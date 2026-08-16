@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+$root=dirname(__DIR__,2);$pass=0;$fail=0;
+$test=function(string$n,callable$f)use(&$pass,&$fail){try{$f();$pass++;echo"[PASS] {$n}\n";}catch(Throwable$e){$fail++;echo"[FAIL] {$n}: {$e->getMessage()}\n";}};
+$assert=function(bool$v,string$m='Assertion failed'){if(!$v)throw new RuntimeException($m);};
+$read=static fn(string$p):string=>file_get_contents($root.'/'.$p);
+$containsField=static fn(string$text,string$name):bool=>str_contains($text,'name="'.$name.'"')||str_contains($text,"'".$name."'");
+$birthCreate=$read('views/registrar/births/create.php');$birthIndex=$read('views/registrar/births/index.php');$birthShow=$read('views/registrar/births/show.php');$deathCreate=$read('views/registrar/deaths/create.php');$deathIndex=$read('views/registrar/deaths/index.php');$deathShow=$read('views/registrar/deaths/show.php');$citizenCreate=$read('views/registrar/citizens/create.php');$citizenIndex=$read('views/registrar/citizens/index.php');$citizenShow=$read('views/registrar/citizens/show.php');$css=$read('public/assets/css/premium.css');
+$test('Birth form preserves all workflow fields',function()use($birthCreate,$assert,$containsField){foreach(['child_first_name','child_sex','birth_date','place_of_birth','district_id','mother_first_name','informant_first_name','informant_relationship']as$n)$assert($containsField($birthCreate,$n),'Missing '.$n);});
+$test('Death form preserves event certification and informant fields',function()use($deathCreate,$assert,$containsField){foreach(['deceased_first_name','sex','death_date','place_of_death','death_cause_id','cause_details','medically_certified','informant_first_name']as$n)$assert($containsField($deathCreate,$n),'Missing '.$n);});
+$test('Citizen form preserves identity and location fields',function()use($citizenCreate,$assert,$containsField){foreach(['first_name','last_name','sex','date_of_birth','district_id','chiefdom_id','town_id','marital_status']as$n)$assert($containsField($citizenCreate,$n),'Missing '.$n);});
+$test('Creation forms use guided sections and progress',fn()=>$assert(substr_count($birthCreate,'form-section')>=3&&str_contains($birthCreate,'form-progress')&&substr_count($deathCreate,'form-section')>=3&&str_contains($citizenCreate,'form-progress')));
+$test('Required fields have visible guidance',fn()=>$assert(str_contains($birthCreate,'required-mark')&&str_contains($deathCreate,'required-mark')&&str_contains($citizenCreate,'required-mark')));
+$test('Draft actions explain workflow effect',fn()=>$assert(str_contains($birthCreate,'This creates a draft')&&str_contains($deathCreate,'This creates a draft')));
+$test('Birth and death lists provide summaries filters and empty states',fn()=>$assert(str_contains($birthIndex,'summary-strip')&&str_contains($birthIndex,'No birth notifications found')&&str_contains($deathIndex,'summary-strip')&&str_contains($deathIndex,'No death notifications found')));
+$test('Citizen directory provides scoped summary and empty state',fn()=>$assert(str_contains($citizenIndex,'Access model')&&str_contains($citizenIndex,'No citizen profiles found')));
+$test('Birth detail preserves submit accept and decision actions',function()use($birthShow,$assert){foreach(['/births/submit','/births/accept','/births/decision','name="action" value="approve"','name="action" value="reject"','name="action" value="correction"']as$v)$assert(str_contains($birthShow,$v),'Missing '.$v);});
+$test('Death detail preserves submit accept and decision actions',function()use($deathShow,$assert){foreach(['/deaths/submit','/deaths/accept','/deaths/decision','name="action" value="approve"','name="action" value="reject"','name="action" value="correction"']as$v)$assert(str_contains($deathShow,$v),'Missing '.$v);});
+$test('Record pages display workflow progress and status',fn()=>$assert(str_contains($birthShow,'record-progress')&&str_contains($birthShow,'Workflow controls')&&str_contains($deathShow,'record-progress')&&str_contains($deathShow,'Restricted cause information')));
+$test('Citizen relationship form preserves authorization fields',function()use($citizenShow,$assert){foreach(['related_citizen_id','relationship_type','valid_from','valid_to']as$n)$assert(str_contains($citizenShow,'name="'.$n.'"'),'Missing '.$n);});
+$test('Citizen profile explains duplicate and linked-record evidence',fn()=>$assert(str_contains($citizenShow,'Duplicate review')&&str_contains($citizenShow,'Life-event records')&&str_contains($citizenShow,'Linked birth records')&&str_contains($citizenShow,'Linked death records')));
+$test('Civil workflow styles cover desktop mobile and print-safe structure',fn()=>$assert(str_contains($css,'.guided-form')&&str_contains($css,'.record-layout')&&str_contains($css,'.relationship-list')&&str_contains($css,'@media(max-width:700px)')));
+echo"\n{$pass} passed, {$fail} failed.\n";exit($fail===0?0:1);

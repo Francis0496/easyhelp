@@ -24,8 +24,9 @@ Last updated: 16 August 2026
 - [x] Phase 18B — Platform-wide UX audit and premium design foundation
 - [x] Phase 18C — Role-aware sidebar navigation and certificate interface repair
 - [x] Phase 18D — Unified SVG icon system and workspace visual refinement
+- [x] Phase 18E — Premium civil-registration forms and record pages
 
-Overall phase completion: 22 of 22 authorized phases (100%).
+Overall phase completion: 23 of 23 authorized phases (100%).
 
 ## Phase evidence summary
 
@@ -86,7 +87,7 @@ Overall phase completion: 22 of 22 authorized phases (100%).
 - Mobile menu, skip link, focus styles, touch targets, reduced-motion support, and cache-versioned assets completed.
 - Responsive service, workflow, form, report, certificate, notification, and table safeguards completed.
 - Homepage and navigation checks passed 10 of 10.
-- Full regression passed 196 of 196; 203 checks passed including the foundation runner.
+- Full regression passed 210 of 210; 217 checks passed including the foundation runner.
 
 ### Phase 18A
 - Multi-user organizational identity foundation implemented with departments, positions, employment profiles, supervisors, dates, and employment status.
@@ -94,25 +95,33 @@ Overall phase completion: 22 of 22 authorized phases (100%).
 - Employment state and institution state are enforced during authentication; role permissions remain independently least-privileged.
 - IAM administration is permission-protected, CSRF-protected, validated, audited, and responsive.
 - Organizational IAM checks passed 10 of 10.
-- Full regression passed 196 of 196; 203 checks passed including the foundation runner.
+- Full regression passed 210 of 210; 217 checks passed including the foundation runner.
 ### Phase 18B
 - Public and protected platform surfaces audited across desktop and mobile layouts.
 - Shared premium design tokens and responsive component foundations completed.
 - Authentication, navigation, forms, cards, tables, badges, feedback states, footer, reduced motion, and print styling refined.
 - Signed-in identity, most-specific active navigation, and accessible table regions added.
 - Premium design checks passed 10 of 10.
-- Full regression passed 196 of 196; 203 checks passed including the foundation runner.
+- Full regression passed 210 of 210; 217 checks passed including the foundation runner.
 ### Phase 18C
 - Authenticated horizontal navigation replaced with grouped, permission-aware desktop sidebar and mobile drawer.
 - Signed-in identity, secure sign-out, active destination, overlay, close, and Escape behavior completed.
 - Dashboard permissions translated into plain-language capabilities while preserving technical evidence in a collapsed disclosure.
 - Certificate eligibility state repaired with explanation, workflow links, disabled impossible submission, and table empty states.
 - Sidebar and certificate experience checks passed 12 of 12.
-- Full regression passed 196 of 196; 203 checks passed including the foundation runner.
+- Full regression passed 210 of 210; 217 checks passed including the foundation runner.
 ### Phase 18D
 - Allowlisted, dependency-free inline SVG icon helper implemented with safe fallback and class-token validation.
 - Sidebar letter markers replaced with meaningful icons while retaining visible text labels.
 - Dashboard capabilities, actions, certificate eligibility, issue action, mobile controls, and secure sign-out iconized.
 - Desktop and 390-pixel mobile icon rendering verified without console errors or overflow.
 - Unified icon-system checks passed 10 of 10.
-- Full regression passed 196 of 196; 203 checks passed including the foundation runner.
+- Full regression passed 210 of 210; 217 checks passed including the foundation runner.
+### Phase 18E
+- Birth, death, and citizen creation pages redesigned as guided, sectioned workflows with privacy, required-field, and draft-state guidance.
+- Birth, death, and citizen lists enhanced with summaries, labelled filters, status badges, responsive tables, and meaningful empty states.
+- Birth and death record pages enhanced with progress, structured details, role-aware next actions, and national decision hierarchy.
+- Citizen profiles enhanced with duplicate review, life-event summaries, relationships, and linked-record presentation.
+- All controller field names, decision values, permissions, and workflow semantics preserved.
+- Civil-registration interface checks passed 14 of 14.
+- Full regression passed 210 of 210; 217 checks passed including the foundation runner.

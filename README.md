@@ -72,6 +72,7 @@ After the Phase 2 database import, the page should show both the PHP foundation 
 - Premium interface system: `docs/architecture/premium-interface-system.md`
 - Role-aware sidebar: `docs/architecture/role-aware-sidebar.md`
 - Unified SVG icon system: `docs/architecture/icon-system.md`
+- Guided civil-registration interface: `docs/architecture/guided-civil-registration-interface.md`
 - Progress: `docs/planning/progress-checklist.md`
 - Testing: `docs/testing/`
 
@@ -127,4 +128,4 @@ Authorized registrars use `/corrections` for reviewed, versioned changes to appr
 Browser error disclosure is disabled by default. Production mode requires HTTPS, secure cookies, independent random security keys, and a least-privilege database user; startup fails when these controls are unsafe. See `docs/architecture/production-security-configuration.md` and `config/local.example.php`.
 ## Integration test status
 
-The Phase 14 end-to-end suite connects registration, citizen, certificate, public verification, agency verification, REST API, reporting, corrections, notifications, and audit modules. The complete automated regression passes 196 of 196 project regression checks. See `docs/testing/phase-14-system-integration.md`.
+The Phase 14 end-to-end suite connects registration, citizen, certificate, public verification, agency verification, REST API, reporting, corrections, notifications, and audit modules. The complete automated regression passes 210 of 210 project regression checks. See `docs/testing/phase-14-system-integration.md`.
