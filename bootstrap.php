@@ -7,7 +7,9 @@ use EasyHelp\Core\ErrorHandler;
 use EasyHelp\Core\Session;
 use EasyHelp\Core\SecurityConfigGuard;
 
-define('EASYHELP_ROOT', __DIR__);
+if (!defined('EASYHELP_ROOT')) {
+    define('EASYHELP_ROOT', __DIR__);
+}
 
 spl_autoload_register(static function (string $class): void {
     $prefix = 'EasyHelp\\';

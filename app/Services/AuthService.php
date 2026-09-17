@@ -26,11 +26,11 @@ final class AuthService
             $user = $query->fetch();
         }        $candidateHash = is_array($user) ? $user['password_hash'] : '$2y$10$cHpl4b/lWX8aD37s0XyhVOoXAWFIupZWJv.Mw2IQ28YkbnxxLN/bK';
         $passwordMatches = password_verify($password, $candidateHash);
-        $employmentValid = !is_array($user) || $user['employment_profile_id'] === null || (
+        $employmentValid = is_array($user) && ($user['employment_profile_id'] !== null ? (
             $user['employment_status'] === 'ACTIVE' && $user['institution_status'] === 'ACTIVE'
             && ($user['employment_started_on'] === null || $user['employment_started_on'] <= date('Y-m-d'))
             && ($user['employment_ended_on'] === null || $user['employment_ended_on'] >= date('Y-m-d'))
-        );
+        ) : $this->isPublicOnly((int) $user['id']));
         $success = is_array($user) && $user['status'] === 'ACTIVE' && $employmentValid && $passwordMatches;
         $key = (string) Config::get('security.audit_hash_key', 'local-development-key');
         $attempt = $pdo->prepare(
@@ -60,6 +60,7 @@ final class AuthService
             ->execute(['id' => $user['id']]);
         $permissions = new PermissionService();
         Session::regenerate();
+        Session::put('mfa_verified', false);
         Session::put('auth', [
             'user_id'=>(int)$user['id'],
             'username'=>$user['username'],
@@ -74,7 +75,33 @@ final class AuthService
 
     public static function check(): bool
     {
-        return is_array(Session::get('auth')) && isset(Session::get('auth')['user_id']);
+        $auth = Session::get('auth');
+        if (!is_array($auth) || !isset($auth['user_id'])) return false;
+        $query = Database::connection()->prepare('SELECT u.status,u.deleted_at,u.password_changed_at,e.id profile_id,e.employment_status,e.employment_started_on,e.employment_ended_on,i.status institution_status FROM users u LEFT JOIN user_employment_profiles e ON e.user_id=u.id LEFT JOIN institutions i ON i.id=e.institution_id WHERE u.id=:id');
+        $query->execute(['id'=>$auth['user_id']]);
+        $row = $query->fetch();
+        $eligible = $row && $row['status'] === 'ACTIVE' && $row['deleted_at'] === null;
+        if ($eligible) {
+            $eligible = $row['profile_id'] === null ? (new self())->isPublicOnly((int)$auth['user_id']) : (
+                $row['employment_status'] === 'ACTIVE' && $row['institution_status'] === 'ACTIVE'
+                && ($row['employment_started_on'] === null || $row['employment_started_on'] <= date('Y-m-d'))
+                && ($row['employment_ended_on'] === null || $row['employment_ended_on'] >= date('Y-m-d'))
+            );
+        }
+        if (!$eligible) { Session::put('auth', null); return false; }
+        $permissions = new PermissionService();
+        $auth['permissions'] = $permissions->forUser((int)$auth['user_id']);
+        $auth['scopes'] = $permissions->scopesForUser((int)$auth['user_id']);
+        Session::put('auth', $auth);
+        return true;
+    }
+
+    private function isPublicOnly(int $userId): bool
+    {
+        $q = Database::connection()->prepare('SELECT r.name FROM roles r JOIN user_roles ur ON ur.role_id=r.id WHERE ur.user_id=:id');
+        $q->execute(['id'=>$userId]);
+        $roles = $q->fetchAll(\PDO::FETCH_COLUMN);
+        return $roles === ['public_user'];
     }
 
     public static function user(): ?array

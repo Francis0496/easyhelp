@@ -41,6 +41,18 @@ $test('Public service routes are prominent', function () use ($home, $assert): v
         $assert(str_contains($home, $route), 'Missing ' . $route);
     }
 });
+$test('Homepage hero image is available and accessible', function () use ($root, $home, $assert): void {
+    $assert(is_file($root . '/public/assets/images/homepage-service-hero.png'));
+    $assert(str_contains($home, 'homepage-service-hero.png'));
+    $assert(str_contains($home, 'receives help from a civil-registration officer'));
+});
+$test('Capability cards use the shared icon system', function () use ($home, $assert): void {
+    $assert(str_contains($home, 'Icon::render'));
+    $assert(!str_contains($home, 'strtoupper(substr($key'));
+    foreach (['birth', 'death', 'certificate'] as $icon) {
+        $assert(str_contains($home, "'{$icon}'"), 'Missing mapped icon ' . $icon);
+    }
+});
 $test('Shared navigation is installed in both layouts', function () use ($root, $assert): void {
     foreach (['views/layouts/guest.php', 'views/layouts/app.php'] as $layout) {
         $text = file_get_contents($root . '/' . $layout);

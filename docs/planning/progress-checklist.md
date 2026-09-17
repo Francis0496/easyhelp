@@ -1,6 +1,6 @@
 # EasyHelp Project Progress Checklist
 
-Last updated: 16 August 2026
+Last updated: 16 September 2026
 
 - [x] Phase 0 — Environment assessment and project planning
 - [x] Phase 1 — Project foundation
@@ -26,7 +26,7 @@ Last updated: 16 August 2026
 - [x] Phase 18D — Unified SVG icon system and workspace visual refinement
 - [x] Phase 18E — Premium civil-registration forms and record pages
 
-Overall phase completion: 23 of 23 authorized phases (100%).
+Historical baseline: 23 earlier phases were recorded as completed. This is not a claim that the expanded platform requirements are 100% complete; the completion backlog below supersedes that estimate.
 
 ## Phase evidence summary
 
@@ -125,3 +125,33 @@ Overall phase completion: 23 of 23 authorized phases (100%).
 - All controller field names, decision values, permissions, and workflow semantics preserved.
 - Civil-registration interface checks passed 14 of 14.
 - Full regression passed 210 of 210; 217 checks passed including the foundation runner.
+# IAM completion — in progress (2026-09-07)
+
+- [x] Recheck MySQL and existing organizational IAM tests.
+- [x] Staff employment eligibility and session permission refresh.
+- [x] TOTP service and interface; encrypted storage migration.
+- [x] Replace visible academic/fictional service-page wording.
+- [x] Departmental account requests and central approval.
+- [x] Periodic access review campaigns and decisions.
+- [x] MFA recovery codes, administrative MFA reset, and full integration verification.
+- [x] Agency-specific workflows and full scope consistency.
+- [x] Complete scope, audit, and statistical privacy acceptance tests.
+
+## Completion backlog — 17 September 2026
+
+- [x] Phase 19A — Public certificate-request processing: review, approval/rejection, matching certificate, readiness, collection, cancellation, audit, privacy-safe tracking.
+- [x] Phase 19A — Additive migration applied locally; existing requests preserved.
+- [x] Phase 19A — 27 focused checks and 223 existing checks passed in isolated databases.
+- [x] Phase 19A — Request form, queue and tracking checked at 320, 768 and 1440px; review detail also checked at 390px. Full-platform visual acceptance remains pending.
+- [x] Phase 19B — Departmental IAM requests with central approval and access-review governance: request submission, review, transactional execution (create/modify/suspend/reactivate/terminate), review campaigns, reviewer decisions, notifications, and audit logging.
+- [x] Phase 19B — Additive migration 005 applied locally; 25 focused checks and all 25 regression suites passed in isolated databases.
+- [x] Phase 19C — MFA recovery codes, administrative MFA management, and password-reset completion: 8 single-use recovery codes, emergency login fallback, admin reset, secure token-based password reset, and full audit trails.
+- [x] Phase 19C — Additive migration 006 applied locally; 20 focused checks and all 26 regression suites passed in isolated databases.
+- [x] Phase 19D — Agency-specific verification workflows (Immigration & Police) and full scope consistency.
+- [x] Phase 19D — Successful-record access auditing (`RECORD_VIEW`) and uniform statistical privacy (`<3` suppression, 4% track indicator, safe CSV).
+- [x] Phase 19D — Additive migration 007 applied locally; 20 focused checks (13 workflow + 7 privacy/audit) and all 28 regression suites passed in isolated databases.
+- [ ] Proposed Phase 20 — Full-platform responsive/browser acceptance, end-to-end integration flows, and updated dissertation traceability.
+- [ ] External email/SMS and live agency integration (require external infrastructure/agency coordination; not claimed operational).
+
+Current overall completion estimate: Phase 19 (A, B, C, D) completed; ready for Phase 20 final system integration and dissertation evidence.
+Next phase requires approval. See [Phase 19D report](../testing/phase-19d-agency-workflows-and-privacy.md).

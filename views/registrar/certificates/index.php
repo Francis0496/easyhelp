@@ -8,6 +8,7 @@ use EasyHelp\Helpers\Icon;
 
 $eligibleCount = count($births) + count($deaths);
 ?>
+<?php if (\EasyHelp\Services\AuthService::can('requests.manage')): ?><a class="button button--secondary" href="<?= View::escape(Url::to('/certificate-requests')) ?>">Review public certificate requests</a><?php endif; ?>
 <section class="hero"><div class="eyebrow">Certificate management</div><h1>Certificates</h1><p class="lede">Issue secure certificates from approved civil registrations and monitor their lifecycle.</p></section>
 <?php foreach ($errors as $error): ?><div class="alert alert--error" role="alert"><?= View::escape($error) ?></div><?php endforeach; ?>
 <section class="card certificate-issue-card"><div class="section-heading"><div><div class="eyebrow">New certificate</div><h2>Issue from an approved registration</h2></div><?php if($eligibleCount): ?><span class="badge badge--ok"><?= $eligibleCount ?> eligible</span><?php endif; ?></div>

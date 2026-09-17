@@ -64,6 +64,8 @@ final class BirthController
         if(!AuthService::can('births.approve')&&($scopes['districts']??[])!==[]&&!in_array((int)$notification['district_id'],$scopes['districts'],true))throw new \DomainException('Notification is outside your district assignment.');
         if(($scopes['health_facilities']??[])!==[]&&(!$notification['health_facility_id']||!in_array((int)$notification['health_facility_id'],$scopes['health_facilities'],true)))throw new \DomainException('Notification is outside your facility assignment.');
         $record=$pdo->prepare('SELECT b.*,c.first_name,c.last_name FROM birth_records b JOIN citizens c ON c.id=b.child_citizen_id WHERE b.birth_notification_id=:id');$record->execute(['id'=>$id]);
+        $user=AuthService::user();
+        if($user){$pdo->prepare('INSERT INTO audit_logs(user_id,event_type,entity_type,entity_identifier,action,outcome,summary) VALUES(?,"RECORD_VIEW","birth_notifications",?,"view","SUCCESS",?)')->execute([(int)$user['user_id'],(string)$id,"Birth notification #{$id} viewed."]);}
         return View::render('registrar/births/show',['title'=>'Birth notification','notification'=>$notification,'record'=>$record->fetch()?:null,'csrf'=>Csrf::token(),'errors'=>Session::get('birth_errors',[])],'layouts/app');
     }
 

@@ -15,9 +15,9 @@ $labels=['births_by_district'=>'Births by district','births_by_sex'=>'Births by 
 <button class="button" type="submit">Apply filters</button><button class="button" type="button" onclick="window.print()">Print report</button></form>
 <section class="metric-grid">
 <?php foreach(['births'=>'Birth registrations','deaths'=>'Death registrations','certificates'=>'Certificates issued','verifications'=>'Verification requests','late_births'=>'Late birth registrations']as$key=>$label):?>
-<article class="card"><div class="eyebrow"><?=View::escape($label)?></div><p class="metric"><?=(int)$report['totals'][$key]?></p></article><?php endforeach;?></section>
+<article class="card"><div class="eyebrow"><?=View::escape($label)?></div><p class="metric"><?=View::escape((new \EasyHelp\Services\ReportService())->displayCount((int)$report['totals'][$key]))?></p></article><?php endforeach;?></section>
 <div class="report-grid"><?php foreach($labels as$key=>$title):?><section class="card report-card"><div class="report-card__head"><h2><?=View::escape($title)?></h2>
 <a class="no-print" href="<?=View::escape(Url::to('/reports/export').'?'.($query?$query.'&':'').'dataset='.$key)?>">Export CSV</a></div>
 <?php if(!$report[$key]):?><p>No aggregated data for these filters.</p><?php else:?><div class="bar-list"><?php $max=max(array_column($report[$key],'total'));foreach($report[$key]as$row):$display=(new \EasyHelp\Services\ReportService())->displayCount((int)$row['total']);?>
-<div class="bar-item"><div class="bar-label"><span><?=View::escape($row['label'])?></span><strong><?=View::escape($display)?></strong></div><div class="bar-track"><span style="width:<?=max(4,(int)(100*$row['total']/$max))?>%"></span></div></div>
+<div class="bar-item"><div class="bar-label"><span><?=View::escape($row['label'])?></span><strong><?=View::escape($display)?></strong></div><div class="bar-track"><span style="width:<?=\EasyHelp\Services\ReportService::calculateBarWidth((int)$row['total'],$max)?>%"></span></div></div>
 <?php endforeach;?></div><?php endif;?></section><?php endforeach;?></div>

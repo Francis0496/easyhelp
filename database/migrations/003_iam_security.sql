@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS user_mfa (
+ user_id BIGINT UNSIGNED PRIMARY KEY,
+ secret_encrypted TEXT NOT NULL,
+ confirmed_at DATETIME NULL,
+ last_counter BIGINT NOT NULL DEFAULT -1,
+ failed_attempts INT NOT NULL DEFAULT 0,
+ locked_until DATETIME NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (user_id) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+ALTER TABLE user_mfa CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

@@ -30,7 +30,7 @@ $tableCount = (int) $pdo->query(
     "SELECT COUNT(*) FROM information_schema.tables
      WHERE table_schema = DATABASE() AND table_type = 'BASE TABLE'"
 )->fetchColumn();
-$assert($tableCount === 42, 'Schema contains 42 base tables');
+$assert($tableCount === 46, 'Schema contains 46 base tables including MFA and recovery codes');
 
 $invalidTables = (int) $pdo->query(
     "SELECT COUNT(*) FROM information_schema.tables
@@ -86,4 +86,3 @@ try {
 
 echo sprintf("\n%d passed, %d failed.\n", $passes, count($failures));
 exit($failures === [] ? 0 : 1);
-

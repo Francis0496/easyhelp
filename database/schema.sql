@@ -265,6 +265,53 @@ CREATE TABLE IF NOT EXISTS organization_administrators (
     INDEX idx_organization_administrators_active (institution_id, revoked_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS iam_requests (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    request_type ENUM('CREATE','MODIFY','SUSPEND','REACTIVATE','TERMINATE') NOT NULL,
+    institution_id INT UNSIGNED NOT NULL,
+    target_user_id BIGINT UNSIGNED NULL,
+    requested_by BIGINT UNSIGNED NOT NULL,
+    request_data JSON NOT NULL,
+    justification VARCHAR(1000) NOT NULL,
+    status ENUM('PENDING','APPROVED','REJECTED','CANCELLED') NOT NULL DEFAULT 'PENDING',
+    reviewed_by BIGINT UNSIGNED NULL,
+    review_notes VARCHAR(1000) NULL,
+    reviewed_at DATETIME NULL,
+    executed_at DATETIME NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_iam_requests_institution FOREIGN KEY (institution_id) REFERENCES institutions (id),
+    CONSTRAINT fk_iam_requests_target_user FOREIGN KEY (target_user_id) REFERENCES users (id),
+    CONSTRAINT fk_iam_requests_requested_by FOREIGN KEY (requested_by) REFERENCES users (id),
+    CONSTRAINT fk_iam_requests_reviewed_by FOREIGN KEY (reviewed_by) REFERENCES users (id),
+    INDEX idx_iam_requests_institution_status (institution_id, status),
+    INDEX idx_iam_requests_status_created (status, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS access_reviews (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    campaign_name VARCHAR(200) NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    institution_id INT UNSIGNED NOT NULL,
+    reviewer_id BIGINT UNSIGNED NOT NULL,
+    `current_role` VARCHAR(120) NULL,
+    current_permissions TEXT NULL,
+    decision ENUM('PENDING','CONFIRMED','REVOKE_REQUESTED','MODIFY_REQUESTED') NOT NULL DEFAULT 'PENDING',
+    decision_notes VARCHAR(1000) NULL,
+    decided_at DATETIME NULL,
+    due_date DATE NOT NULL,
+    created_by BIGINT UNSIGNED NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT uq_access_reviews_campaign_user UNIQUE (campaign_name, user_id),
+    CONSTRAINT fk_access_reviews_user FOREIGN KEY (user_id) REFERENCES users (id),
+    CONSTRAINT fk_access_reviews_institution FOREIGN KEY (institution_id) REFERENCES institutions (id),
+    CONSTRAINT fk_access_reviews_reviewer FOREIGN KEY (reviewer_id) REFERENCES users (id),
+    CONSTRAINT fk_access_reviews_creator FOREIGN KEY (created_by) REFERENCES users (id),
+    INDEX idx_access_reviews_reviewer_decision (reviewer_id, decision),
+    INDEX idx_access_reviews_institution_decision (institution_id, decision)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS citizens (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     citizen_number VARCHAR(40) NOT NULL,
@@ -650,6 +697,8 @@ CREATE TABLE IF NOT EXISTS certificate_requests (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     request_number VARCHAR(50) NOT NULL,
     certificate_type ENUM('BIRTH', 'DEATH') NOT NULL,
+    subject_name VARCHAR(200) NULL,
+    registration_reference VARCHAR(40) NULL,
     birth_record_id BIGINT UNSIGNED NULL,
     death_record_id BIGINT UNSIGNED NULL,
     requester_user_id BIGINT UNSIGNED NULL,
@@ -663,6 +712,9 @@ CREATE TABLE IF NOT EXISTS certificate_requests (
     reviewed_by BIGINT UNSIGNED NULL,
     reviewed_at DATETIME NULL,
     decision_notes VARCHAR(1000) NULL,
+    certificate_id BIGINT UNSIGNED NULL,
+    fulfilled_at DATETIME NULL,
+    collected_at DATETIME NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT uq_certificate_requests_number UNIQUE (request_number),
@@ -671,6 +723,7 @@ CREATE TABLE IF NOT EXISTS certificate_requests (
     CONSTRAINT fk_certificate_requests_death FOREIGN KEY (death_record_id) REFERENCES death_records (id),
     CONSTRAINT fk_certificate_requests_user FOREIGN KEY (requester_user_id) REFERENCES users (id),
     CONSTRAINT fk_certificate_requests_reviewer FOREIGN KEY (reviewed_by) REFERENCES users (id),
+    CONSTRAINT fk_certificate_requests_certificate FOREIGN KEY (certificate_id) REFERENCES certificates (id),
     CONSTRAINT chk_certificate_requests_record CHECK (
         (certificate_type = 'BIRTH' AND death_record_id IS NULL)
         OR (certificate_type = 'DEATH' AND birth_record_id IS NULL)
@@ -803,6 +856,16 @@ CREATE TABLE IF NOT EXISTS password_reset_tokens (
     INDEX idx_password_reset_user_expiry (user_id, expires_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS user_mfa_recovery_codes (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT UNSIGNED NOT NULL,
+    code_hash CHAR(64) NOT NULL,
+    used_at DATETIME NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_mfa_recovery_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    INDEX idx_mfa_recovery_lookup (user_id, used_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS notifications (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id BIGINT UNSIGNED NOT NULL,
@@ -853,4 +916,3 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS = 1;
-

@@ -65,22 +65,35 @@ final class CertificateService
     }
     public function createRequest(array$data):array
     {
+        $errors=\EasyHelp\Validators\CertificateValidator::request($data);
+        if($errors)throw new \DomainException(implode(' ',$errors));
         $number='CREQ-'.date('Ymd').'-'.strtoupper(bin2hex(random_bytes(4)));$token=rtrim(strtr(base64_encode(random_bytes(32)),'+/','-_'),'=');
-        Database::connection()->prepare('INSERT INTO certificate_requests(request_number,certificate_type,requester_name,requester_email,
+        $pdo=Database::connection();$pdo->beginTransaction();
+        try {
+        $pdo->prepare('INSERT INTO certificate_requests(request_number,certificate_type,subject_name,registration_reference,requester_name,requester_email,
             requester_phone,relationship_to_subject,purpose,tracking_token_hash)
-            VALUES(:number,:type,:name,:email,:phone,:relationship,:purpose,:hash)')
-            ->execute(['number'=>$number,'type'=>$data['certificate_type'],'name'=>trim($data['requester_name']),
+            VALUES(:number,:type,:subject,:reference,:name,:email,:phone,:relationship,:purpose,:hash)')
+            ->execute(['number'=>$number,'type'=>$data['certificate_type'],'subject'=>trim($data['subject_name']),
+                'reference'=>trim($data['registration_reference']??'')?:null,'name'=>trim($data['requester_name']),
                 'email'=>trim($data['requester_email']??'')?:null,'phone'=>trim($data['requester_phone']??'')?:null,
                 'relationship'=>trim($data['relationship_to_subject']),'purpose'=>trim($data['purpose']),'hash'=>hash('sha256',$token)]);
-        Database::connection()->prepare('INSERT INTO audit_logs(event_type,entity_type,entity_identifier,action,outcome,summary)
+        $id=(int)$pdo->lastInsertId();
+        $pdo->prepare('INSERT INTO audit_logs(event_type,entity_type,entity_identifier,action,outcome,summary)
             VALUES("CERTIFICATE_REQUEST_CREATED","certificate_requests",:number,"request","SUCCESS","Public certificate request submitted.")')
-            ->execute(['number'=>$number]);
+            ->execute(['number'=>(string)$id]);
+        $pdo->commit();
+        } catch(Throwable $error) { $pdo->rollBack();throw $error; }
         return['request_number'=>$number,'tracking_token'=>$token];
     }
     public function track(string$token):?array
     {
         if(!preg_match('/^[A-Za-z0-9_-]{43}$/',$token))return null;
-        $q=Database::connection()->prepare('SELECT request_number,certificate_type,status,created_at,reviewed_at FROM certificate_requests WHERE tracking_token_hash=:hash');
+        $q=Database::connection()->prepare('SELECT r.request_number,r.certificate_type,r.status,r.created_at,r.reviewed_at,r.fulfilled_at,r.collected_at,
+            CASE WHEN r.status="READY" AND (c.id IS NULL OR c.status<>"ACTIVE"
+                OR COALESCE(b.status,d.status,"MISSING") NOT IN ("APPROVED","CERTIFICATE_ISSUED")) THEN 1 ELSE 0 END collection_on_hold
+            FROM certificate_requests r LEFT JOIN certificates c ON c.id=r.certificate_id
+            LEFT JOIN birth_records b ON b.id=r.birth_record_id LEFT JOIN death_records d ON d.id=r.death_record_id
+            WHERE r.tracking_token_hash=:hash');
         $q->execute(['hash'=>hash('sha256',$token)]);return$q->fetch()?:null;
     }
     private function publicRateLimited(string$ip):bool

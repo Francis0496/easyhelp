@@ -36,9 +36,11 @@ final class CitizenController
     {
         $service=new CitizenService();$national=AuthService::can('births.approve')||AuthService::can('deaths.approve');$citizen=$service->profile($id,AuthService::user()['scopes'],$national);$pdo=Database::connection();
         $rel=$pdo->prepare('SELECT r.*,c.citizen_number,c.first_name,c.last_name FROM citizen_relationships r JOIN citizens c ON c.id=r.related_citizen_id WHERE r.citizen_id=:id ORDER BY r.relationship_type,c.last_name');$rel->execute(['id'=>$id]);
-        $birth=$pdo->prepare('SELECT * FROM birth_records WHERE child_citizen_id=:id OR mother_citizen_id=:id OR father_citizen_id=:id ORDER BY registration_date DESC');$birth->execute(['id'=>$id]);
+        $birth=$pdo->prepare('SELECT * FROM birth_records WHERE child_citizen_id=:cid OR mother_citizen_id=:mid OR father_citizen_id=:fid ORDER BY registration_date DESC');$birth->execute(['cid'=>$id,'mid'=>$id,'fid'=>$id]);
         $death=$pdo->prepare('SELECT * FROM death_records WHERE deceased_citizen_id=:id ORDER BY registration_date DESC');$death->execute(['id'=>$id]);
         $possible=$pdo->prepare('SELECT id,citizen_number,first_name,last_name,date_of_birth FROM citizens WHERE id<>:id AND SOUNDEX(first_name)=SOUNDEX(:first) AND SOUNDEX(last_name)=SOUNDEX(:last) LIMIT 10');$possible->execute(['id'=>$id,'first'=>$citizen['first_name'],'last'=>$citizen['last_name']]);
+        $user=AuthService::user();
+        if($user){$pdo->prepare('INSERT INTO audit_logs(user_id,event_type,entity_type,entity_identifier,action,outcome,summary) VALUES(?,"RECORD_VIEW","citizens",?,"view","SUCCESS",?)')->execute([(int)$user['user_id'],(string)$id,"Citizen profile #{$id} viewed."]);}
         return View::render('registrar/citizens/show',['title'=>'Citizen profile','citizen'=>$citizen,'relationships'=>$rel->fetchAll(),'births'=>$birth->fetchAll(),'deaths'=>$death->fetchAll(),'possible'=>$possible->fetchAll(),'csrf'=>Csrf::token(),'errors'=>Session::get('citizen_errors',[])],'layouts/app');
     }
     public function relationship(Request$r):void

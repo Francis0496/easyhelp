@@ -6,6 +6,16 @@ EasyHelp is an undergraduate dissertation prototype for managing fictional birth
 
 Phases 0–17 provide the framework-free PHP foundation, normalized MariaDB schema, authentication and authorization, administration, birth and death workflows, citizens and relationships, certificates, agency verification, REST API interoperability, privacy-aware reports, controlled corrections, notifications, security hardening, integration testing, dissertation documentation, and final release-readiness evidence.
 
+Phase 19A adds public certificate-request processing: staff review, approved-registration matching, rejection/cancellation, readiness, and verified collection. See the [processing guide](docs/user-guides/certificate-request-processing.md) and [test report](docs/testing/phase-19a-certificate-requests.md). The [progress checklist](docs/planning/progress-checklist.md) records unfinished IAM and platform acceptance work; historical phase completion is not overall production readiness.
+
+For an existing database, apply the additive request migration:
+
+```powershell
+C:\xampp\php\php.exe database/apply-certificate-requests.php
+```
+
+Use `C:\xampp\php\php.exe tests/run-isolated-regression.php` for the existing test suites and `C:\xampp\php\php.exe tests/Integration/certificate_request_workflow_test.php` for the new workflow. These create disposable isolated databases; do not run legacy integration suites directly against working civil-registration data because some cleanup queries are broad.
+
 ## Requirements
 
 - XAMPP with Apache 2.4

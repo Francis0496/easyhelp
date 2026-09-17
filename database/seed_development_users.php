@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require dirname(__DIR__) . '/bootstrap.php';
+require_once dirname(__DIR__) . '/bootstrap.php';
 
 use EasyHelp\Core\Database;
 
@@ -11,6 +11,8 @@ $accounts = [
  ['district.registrar','district.registrar@example.test','Sample','District Registrar','district_registrar','EH-NATIONAL'],
  ['facility.officer','facility.officer@example.test','Sample','Facility Officer','health_facility_officer','EH-HOSP-WUR'],
  ['agency.officer','agency.officer@example.test','Sample','Agency Officer','government_agency_officer','EH-AGENCY-01'],
+ ['immigration.officer','immigration.officer@example.test','Sample','Immigration Officer','government_agency_officer','EH-AGENCY-IMM'],
+ ['police.officer','police.officer@example.test','Sample','Police Investigator','government_agency_officer','EH-AGENCY-SLP'],
  ['statistics.officer','statistics.officer@example.test','Sample','Statistics Officer','statistics_officer','EH-STATS'],
  ['public.user','public.user@example.test','Sample','Public User','public_user',null],
 ];
@@ -45,6 +47,20 @@ try {
  $agency=$pdo->query('SELECT id FROM government_agencies LIMIT 1')->fetchColumn();
  $user=$pdo->query("SELECT id FROM users WHERE username='agency.officer'")->fetchColumn();
  $pdo->prepare('INSERT IGNORE INTO user_government_agencies VALUES(:u,:a,NOW())')->execute(['u'=>$user,'a'=>$agency]);
+ $immAgency=$pdo->query("SELECT ga.id FROM government_agencies ga JOIN institutions i ON i.id=ga.institution_id WHERE i.code='EH-AGENCY-IMM'")->fetchColumn();
+ if ($immAgency) {
+  $immUser=$pdo->query("SELECT id FROM users WHERE username='immigration.officer'")->fetchColumn();
+  if ($immUser) {
+   $pdo->prepare('INSERT IGNORE INTO user_government_agencies VALUES(:u,:a,NOW())')->execute(['u'=>$immUser,'a'=>$immAgency]);
+  }
+ }
+ $slpAgency=$pdo->query("SELECT ga.id FROM government_agencies ga JOIN institutions i ON i.id=ga.institution_id WHERE i.code='EH-AGENCY-SLP'")->fetchColumn();
+ if ($slpAgency) {
+  $slpUser=$pdo->query("SELECT id FROM users WHERE username='police.officer'")->fetchColumn();
+  if ($slpUser) {
+   $pdo->prepare('INSERT IGNORE INTO user_government_agencies VALUES(:u,:a,NOW())')->execute(['u'=>$slpUser,'a'=>$slpAgency]);
+  }
+ }
  $pdo->commit();
 } catch (Throwable $e) { $pdo->rollBack(); fwrite(STDERR,$e->getMessage().PHP_EOL); exit(1); }
 echo "Fictional accounts created. Shared password: {$password}\n";

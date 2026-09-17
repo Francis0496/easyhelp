@@ -15,7 +15,7 @@ final class CertificateController
                 FROM certificates c LEFT JOIN birth_records br ON br.id=c.birth_record_id LEFT JOIN death_records dr ON dr.id=c.death_record_id ORDER BY c.created_at DESC LIMIT 100')->fetchAll(),
             'births'=>$pdo->query("SELECT id,registration_number FROM birth_records WHERE status='APPROVED' ORDER BY registration_date DESC")->fetchAll(),
             'deaths'=>$pdo->query("SELECT id,registration_number FROM death_records WHERE status='APPROVED' ORDER BY registration_date DESC")->fetchAll(),
-            'requests'=>$pdo->query('SELECT request_number,certificate_type,requester_name,status,created_at FROM certificate_requests ORDER BY created_at DESC LIMIT 50')->fetchAll(),
+            'requests'=>AuthService::can('requests.manage')?$pdo->query('SELECT request_number,certificate_type,requester_name,status,created_at FROM certificate_requests ORDER BY created_at DESC LIMIT 50')->fetchAll():[],
             'csrf'=>Csrf::token(),'errors'=>Session::get('certificate_errors',[])],'layouts/app');
     }
     public function issue(Request$r):void
@@ -27,6 +27,8 @@ final class CertificateController
     public function show(int$id):string
     {
         $service=new CertificateService();$certificate=$service->details($id);$token=$service->tokenFor($certificate['certificate_number']);
+        $user=AuthService::user();
+        if($user){Database::connection()->prepare('INSERT INTO audit_logs(user_id,event_type,entity_type,entity_identifier,action,outcome,summary) VALUES(?,"RECORD_VIEW","certificates",?,"view","SUCCESS",?)')->execute([(int)$user['user_id'],(string)$id,"Certificate #{$id} viewed."]);}
         return View::render('registrar/certificates/show',['title'=>'Certificate','certificate'=>$certificate,
             'verificationUrl'=>rtrim((string)Config::get('app.url'),'/').'/verify?token='.urlencode($token),'csrf'=>Csrf::token(),'errors'=>Session::get('certificate_errors',[])],'layouts/app');
     }
@@ -49,9 +51,12 @@ final class CertificateController
     }
     public function requestStore(Request$r):void
     {
+        Session::put('request_result',null);
         if(!$this->csrf($r,'guest'))return;if(time()-(int)Session::get('last_certificate_request_at',0)<5){Session::put('request_errors',['Please wait before submitting another request.']);Response::redirect(Url::to('/certificate-request'));return;}$data=$_POST;$errors=CertificateValidator::request($data);
         if($errors){Session::put('request_errors',$errors);Response::redirect(Url::to('/certificate-request'));return;}
-        Session::put('request_result',(new CertificateService())->createRequest($data));Session::put('last_certificate_request_at',time());Session::put('request_errors',[]);Response::redirect(Url::to('/certificate-request'));
+        try { Session::put('request_result',(new CertificateService())->createRequest($data));Session::put('last_certificate_request_at',time());Session::put('request_errors',[]); }
+        catch(Throwable $e) { error_log('Certificate request submission failed: '.$e->getMessage());Session::put('request_result',null);Session::put('request_errors',['Your request could not be saved. Please try again.']); }
+        Response::redirect(Url::to('/certificate-request'));
     }
     public function track(Request$r):string
     {
@@ -60,4 +65,3 @@ final class CertificateController
     }
     private function csrf(Request$r,string$layout='app'):bool{if(Csrf::verify($r->input('_token')))return true;Response::html(View::render('errors/419',['title'=>'Request expired'],'layouts/'.$layout),419);return false;}
 }
-

@@ -17,7 +17,9 @@ final class AuthController
             Response::redirect(Url::to('/dashboard'));
             return null;
         }
-        return View::render('auth/login', ['title'=>'Sign in','csrf'=>Csrf::token(),'error'=>null], 'layouts/guest');
+        $notice = Session::get('login_notice');
+        Session::put('login_notice', null);
+        return View::render('auth/login', ['title'=>'Sign in','csrf'=>Csrf::token(),'error'=>null,'notice'=>$notice], 'layouts/guest');
     }
 
     public function login(Request $request): void

@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 return [
+    'mfa_key' => getenv('EASYHELP_MFA_KEY') ?: '',
+    'mfa_required' => filter_var(getenv('EASYHELP_MFA_REQUIRED') ?: 'false', FILTER_VALIDATE_BOOL),
     'session_name' => 'easyhelp_session',
     'session_lifetime' => 1800,
     'audit_hash_key' => getenv('EASYHELP_AUDIT_HASH_KEY') ?: 'change-this-local-development-audit-key',
@@ -22,4 +24,3 @@ return [
         "form-action 'self'",
     ]),
 ];
-

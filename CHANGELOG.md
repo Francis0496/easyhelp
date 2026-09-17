@@ -3,6 +3,33 @@
 All notable project changes are documented here.
 
 ## [Unreleased]
+- 2026-09-17 — Phase 19D: completed agency-specific workflows, confirmed-access auditing, and statistical privacy controls.
+  - Added dedicated agency desks on `/agency` for the **Sierra Leone Immigration Department** (`EH-AGENCY-IMM`) and **Sierra Leone Police** (`EH-AGENCY-SLP`).
+  - Added Immigration Lineage Verification (child & parent citizen number matching) and Birth/Age Verification workflows to corroborate citizenship and passport eligibility without extraneous personal data disclosure.
+  - Added Police Criminal Investigation Deceased Verification and Age & Juvenile Confirmation workflows to establish deceased status and legal age thresholds for criminal prosecution / protective custody.
+  - Added confirmed record-view auditing (`RECORD_VIEW`) across birth notifications, death notifications, citizen profiles, and certificates, ensuring audit records reflect confirmed data retrieval rather than mere HTTP route visits.
+  - Added uniform statistical privacy controls: small-count suppression (`<3`) on reporting metric cards and CSV exports, plus `ReportService::calculateBarWidth()` 4% fixed indicator track to prevent mathematical deduction of suppressed counts from CSS widths.
+  - Added repeatable migration 007 (`007_agency_workflows.sql`) adding `verification_type` to `certificate_verifications` and seeding demonstration agencies `EH-AGENCY-IMM` and `EH-AGENCY-SLP`.
+  - Added fictional demonstration accounts `immigration.officer` and `police.officer`.
+  - Added 20 focused integration checks (13 agency workflows + 7 privacy/audit) and confirmed all 28 regression suites pass in isolated test environments with zero PHP syntax errors.
+- 2026-09-16 — Phase 19C: completed MFA recovery, administrative MFA reset, and password-reset workflow.
+- Added 8 single-use hashed recovery codes (`user_mfa_recovery_codes`) generated upon initial MFA enrollment confirmation with user instructions.
+- Added emergency sign-in fallback route (`/mfa/recover`) allowing authentication with valid single-use recovery codes, lockout clearance, and audit logging.
+- Added administrative MFA reset action (`/admin/users/mfa-reset`) for central administrators to clear stranded authenticators and recovery codes with audit logging and user notification.
+- Added end-to-end password reset workflow (`/forgot-password` and `/reset-password`) using SHA-256 hashed single-use 64-character tokens expiring in 60 minutes, generic non-enumerating responses, minimum 12-character password complexity, lockout clearance, and audit logging.
+- Added repeatable migration 006 for `user_mfa_recovery_codes` table; updated master schema to 45 base tables.
+- Added 20 focused integration checks (`tests/Integration/password_reset_and_mfa_recovery_test.php`); confirmed all 26 regression suites pass in isolated test environments with zero PHP syntax errors.
+- 2026-09-16 — Phase 19B: completed departmental IAM account requests, central approval workflow, and periodic access-review governance.
+- Added departmental organization administrator request submission (CREATE, MODIFY, SUSPEND, REACTIVATE, TERMINATE) with institution scoping, target validation, and cancellation.
+- Added central NCRA staff queue (`/admin/iam/requests`), request detail view, review notes, rejection, and transactional approval execution (user provisioning, role assignment, employment updating, account suspension/reactivation/termination).
+- Added access-review campaigns (`/admin/iam/reviews`) capturing live role and permission snapshots of active employees, reviewer assignments, and decision recording (CONFIRMED, MODIFY_REQUESTED, REVOKE_REQUESTED) with overdue tracking.
+- Added repeatable migration 005 for `iam_requests` and `access_reviews` tables; updated master schema to 44 base tables; added audit logging and in-system notifications for all governance events.
+- Added 25 focused integration checks (`tests/Integration/iam_governance_test.php`); confirmed all 25 regression suites pass in isolated test environments with zero PHP syntax errors.
+- 2026-09-16 — Phase 19A: completed staff processing of public certificate requests with review, approved-record matching, readiness, collection, rejection and cancellation.
+- Added subject/reference capture, permission-controlled queue/detail pages, internal decision notes, immutable application audit events, stale-action protection, and safe tracking guidance.
+- Added repeatable migration 004 for request subject/reference, certificate link and fulfilment timestamps; existing requests are preserved. No permission grants were broadened.
+- Added 27 focused integration checks and an isolated regression runner; 223 existing checks passed without touching working civil records or audit data.
+- Browser checks covered the new request surfaces at mobile/tablet/desktop widths; remaining IAM and whole-platform acceptance work is tracked separately.
 - Completed Phase 18E guided birth, death, and citizen interface redesign.
 - Added structured forms, required-field guidance, workflow progress, role-aware actions, list summaries, filters, status badges, duplicate review, relationships, linked records, and empty states.
 - Preserved all field names, workflow transitions, permission checks, and decision values.
@@ -291,4 +318,9 @@ All notable project changes are documented here.
 #### Breaking changes
 
 - None; this is the initial application foundation
+# IAM completion increment — 2026-09-07 (in progress)
 
+- Revalidated running MySQL; implemented employment eligibility and live session permission refresh.
+- Added MFA migration, encrypted TOTP service and challenge interface; mandatory activation and recovery remain pending.
+- Removed academic/fictional wording from service pages; retained sample-data provenance in documentation.
+- See docs/testing/iam-completion-progress.md for remaining requirements.

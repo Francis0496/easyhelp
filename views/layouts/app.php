@@ -24,7 +24,7 @@ $assetVersion = (string) filemtime(dirname(__DIR__, 2) . '/public/assets/css/app
     <?php require dirname(__DIR__) . '/components/navigation.php'; ?>
     <main class="shell" id="main-content" tabindex="-1"><?= $content ?></main>
     <footer class="site-footer workspace-footer">
-        <div class="shell site-footer__inner"><span><strong>EasyHelp secure workspace</strong></span><span>Authorized access and fictional demonstration data only.</span></div>
+        <div class="shell site-footer__inner"><span><strong>EasyHelp secure workspace</strong></span><span>Authorized access only. Protect citizen information.</span></div>
     </footer>
     <script src="<?= View::escape($assetBase) ?>/public/assets/js/app.js?v=<?= (string) filemtime(dirname(__DIR__, 2) . '/public/assets/js/app.js') ?>" defer></script>
 </body>

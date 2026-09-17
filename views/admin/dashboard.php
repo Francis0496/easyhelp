@@ -1,9 +1,7 @@
-<?php use EasyHelp\Core\Url; use EasyHelp\Core\View; ?>
-<section class="hero"><div class="eyebrow">System administration</div><h1>Administration</h1><p class="lede">Manage access control, organizations, and reference data.</p></section>
-<div class="grid admin-cards">
-<?php foreach(['users'=>'Users','institutions'=>'Institutions','districts'=>'Districts','health_facilities'=>'Health facilities','roles'=>'Roles','audit_logs'=>'Audit events'] as $key=>$label): ?>
-<section class="card"><h2><?= View::escape($label) ?></h2><p class="metric"><?= (int)$counts[$key] ?></p></section>
-<?php endforeach; ?>
-</div>
-<nav class="admin-actions"><a class="button" href="<?= Url::to('/admin/users') ?>">Manage users</a><a class="button" href="<?= Url::to('/admin/roles') ?>">Roles and permissions</a><a class="button" href="<?= Url::to('/admin/references') ?>">Institutions and locations</a><a class="button" href="<?= Url::to('/admin/iam') ?>">Organizational IAM</a></nav>
+<?php use EasyHelp\Core\Url; use EasyHelp\Core\View; use EasyHelp\Helpers\Icon; $items=['users'=>['Users','citizens','/admin/users'],'institutions'=>['Institutions','building','/admin/references'],'districts'=>['Districts','track','/admin/references'],'health_facilities'=>['Health facilities','building','/admin/references'],'roles'=>['Roles','shield-check','/admin/roles'],'audit_logs'=>['Audit events','shield-check','/admin']]; ?>
+<section class="hero operations-hero"><div><div class="eyebrow">System governance</div><h1>Administration</h1><p class="lede">Control access, organizational structures, trusted integrations, and reference data from one governed workspace.</p></div><span class="operations-hero__icon"><?=Icon::render('settings')?></span></section>
+<section class="operations-metrics" aria-label="Administration totals"><?php foreach($items as $key=>$item):?><a href="<?=View::escape(Url::to($item[2]))?>"><span><?=Icon::render($item[1])?></span><div><small><?=View::escape($item[0])?></small><strong><?=(int)$counts[$key]?></strong></div></a><?php endforeach;?></section>
+<section class="card operations-launchpad"><div class="section-heading"><div><div class="eyebrow">Governance tools</div><h2>Choose an administrative task</h2></div></div><nav class="operations-link-grid" aria-label="Administration tools">
+<?php foreach([['citizens','User accounts','Create, activate, or suspend individual accounts.','/admin/users'],['shield-check','Roles and permissions','Review job-function access and least-privilege grants.','/admin/roles'],['building','Institutions and locations','Maintain organizations, districts, chiefdoms, and facilities.','/admin/references'],['user','Organizational IAM','Manage departments, positions, and employment.','/admin/iam'],['api','API clients','Issue scoped, revocable integration credentials.','/admin/api-clients']] as $link):?><a href="<?=View::escape(Url::to($link[3]))?>"><span><?=Icon::render($link[0])?></span><div><strong><?=View::escape($link[1])?></strong><small><?=View::escape($link[2])?></small></div><?=Icon::render('track')?></a><?php endforeach;?>
+</nav></section>
 

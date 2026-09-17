@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 use EasyHelp\Core\Url;
 use EasyHelp\Core\View;
+use EasyHelp\Helpers\Icon;
 ?>
 <section class="home-hero">
+    <div class="home-hero__visual">
+        <img src="<?= View::escape(Url::to('/public/assets/images/homepage-service-hero.png')) ?>" alt="A mother with her newborn receives help from a civil-registration officer using a tablet at a public-service desk.">
+    </div>
     <div class="home-hero__copy">
         <div class="eyebrow">Trusted records. Clear services. Controlled access.</div>
         <h1>One platform for civil registration services</h1>
-        <p class="lede">EasyHelp connects birth and death registration, citizen records, certificates, public verification, agency checks, reporting, and accountable administration in one secure academic prototype.</p>
+        <p class="lede">EasyHelp connects birth and death registration, citizen records, certificates, public verification, agency checks, reporting, and accountable administration in one secure platform.</p>
         <div class="hero-actions">
             <a class="button" href="<?= View::escape(Url::to('/verify')) ?>">Verify a certificate</a>
             <a class="button button--secondary" href="<?= View::escape(Url::to('/certificate-request')) ?>">Request a certificate</a>
@@ -43,7 +47,7 @@ use EasyHelp\Core\View;
         </a>
         <a class="service-card" href="<?= View::escape(Url::to('/certificate-request')) ?>">
             <span class="service-card__icon" aria-hidden="true">＋</span>
-            <span><strong>Request a certificate</strong><small>Submit a fictional birth or death certificate request.</small></span>
+            <span><strong>Request a certificate</strong><small>Submit a birth or death certificate request.</small></span>
             <span aria-hidden="true">→</span>
         </a>
         <a class="service-card" href="<?= View::escape(Url::to('/request-status')) ?>">
@@ -69,7 +73,8 @@ use EasyHelp\Core\View;
             ['Reports & governance', 'Privacy-aware statistics, corrections, notifications, audit evidence, and administration.', 'reports'],
         ] as [$name, $description, $key]): ?>
             <article class="capability-card">
-                <span class="capability-card__number" aria-hidden="true"><?= View::escape(strtoupper(substr($key, 0, 2))) ?></span>
+                <?php $icon = ['births' => 'birth', 'deaths' => 'death', 'citizens' => 'citizens', 'certificates' => 'certificate', 'agency' => 'api', 'reports' => 'chart'][$key] ?? 'info'; ?>
+                <span class="capability-card__number" aria-hidden="true"><?= Icon::render($icon) ?></span>
                 <h3><?= View::escape($name) ?></h3>
                 <p><?= View::escape($description) ?></p>
             </article>
@@ -89,6 +94,6 @@ use EasyHelp\Core\View;
 </section>
 
 <section class="prototype-notice">
-    <div><div class="eyebrow">Important notice</div><h2>Built for academic demonstration</h2></div>
-    <p>EasyHelp is not an official government service. Use fictional demonstration data only. Production deployment would require formal governance, independent security assessment, operational integrations, and scale testing.</p>
+    <div><div class="eyebrow">Important notice</div><h2>Protecting your information</h2></div>
+    <p>Access to citizen records is restricted to authorized users. Verification services disclose only the information needed for the requested service.</p>
 </section>

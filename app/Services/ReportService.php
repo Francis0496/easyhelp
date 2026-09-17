@@ -52,6 +52,12 @@ final class ReportService
     }
 
     public function displayCount(int$count):string{return$count>0&&$count<self::PRIVACY_THRESHOLD?'<'.self::PRIVACY_THRESHOLD:(string)$count;}
+    public static function calculateBarWidth(int$count,int$max):int
+    {
+        if($count<=0||$max<=0)return 0;
+        if($count<self::PRIVACY_THRESHOLD)return 4;
+        return max(4,(int)round(100*$count/$max));
+    }
     public function safeCsv(string$value):string{return preg_match('/^[=+\-@]/',$value)?"'".$value:$value;}
 
     private function effectiveDistrict(int$requested,array$scope):?int

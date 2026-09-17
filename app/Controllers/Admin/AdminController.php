@@ -30,14 +30,30 @@ final class AdminController
         $pdo=Database::connection();
         $where=$search!==''?'WHERE u.username LIKE :search OR u.email LIKE :search OR u.last_name LIKE :search':'';
         $q=$pdo->prepare("SELECT u.id,u.username,u.email,u.first_name,u.last_name,u.status,i.name institution,
-            GROUP_CONCAT(r.display_name ORDER BY r.display_name SEPARATOR ', ') roles
+            GROUP_CONCAT(DISTINCT r.display_name ORDER BY r.display_name SEPARATOR ', ') roles,
+            (SELECT COUNT(*) FROM user_mfa um WHERE um.user_id=u.id AND um.confirmed_at IS NOT NULL) has_mfa
             FROM users u LEFT JOIN institutions i ON i.id=u.institution_id
             LEFT JOIN user_roles ur ON ur.user_id=u.id LEFT JOIN roles r ON r.id=ur.role_id
             {$where} GROUP BY u.id ORDER BY u.created_at DESC LIMIT 10 OFFSET {$offset}");
         $search!==''?$q->execute(['search'=>'%'.$search.'%']):$q->execute();
         return View::render('admin/users',['title'=>'Users','users'=>$q->fetchAll(),'roles'=>$pdo->query('SELECT id,display_name FROM roles ORDER BY display_name')->fetchAll(),
             'institutions'=>$pdo->query('SELECT id,name FROM institutions WHERE status="ACTIVE" ORDER BY name')->fetchAll(),
-            'csrf'=>Csrf::token(),'errors'=>Session::get('admin_errors',[]),'page'=>$page,'search'=>$search],'layouts/app');
+            'csrf'=>Csrf::token(),'errors'=>Session::get('admin_errors',[]),'success'=>Session::get('admin_success'),'page'=>$page,'search'=>$search],'layouts/app');
+    }
+
+    public function resetMfa(Request $request): void
+    {
+        if(!$this->csrf($request))return;
+        $targetUserId = (int) $request->input('user_id');
+        $actorId = (int) AuthService::user()['user_id'];
+        try {
+            (new \EasyHelp\Services\MfaService())->resetMfa($targetUserId, $actorId);
+            Session::put('admin_errors', []);
+            Session::put('admin_success', 'User MFA has been successfully reset. The user will be prompted to re-enroll on next sign in.');
+        } catch (Throwable $e) {
+            Session::put('admin_errors', [$e->getMessage()]);
+        }
+        Response::redirect(Url::to('/admin/users'));
     }
 
     public function createUser(Request $request): void

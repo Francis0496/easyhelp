@@ -10,6 +10,13 @@ use EasyHelp\Services\AuthService;
 
 $navUser = AuthService::user();
 $can = static fn (string $permission): bool => AuthService::can($permission);
+$canAccess = static function (?string $permission) use ($can, $navUser): bool {
+    if ($permission === null) return true;
+    if ($permission === 'iam.requests') {
+        return $navUser ? \EasyHelp\Services\IamRequestService::canAccessGovernance((int) $navUser['user_id']) : false;
+    }
+    return $can($permission);
+};
 $initial = $navUser ? strtoupper(substr((string) $navUser['display_name'], 0, 1)) : '';
 $workspaceSections = [
     'Overview' => [
@@ -23,6 +30,7 @@ $workspaceSections = [
     ],
     'Services and evidence' => [
         ['Certificates', '/certificates', 'certificates.issue', 'certificate'],
+        ['Certificate requests', '/certificate-requests', 'requests.manage', 'request'],
         ['Agency verification', '/agency', 'agencies.verify', 'shield-check'],
         ['Reports and analytics', '/reports', 'reports.view', 'chart'],
         ['Correction requests', '/corrections', 'births.correct', 'edit'],
@@ -30,6 +38,8 @@ $workspaceSections = [
     'Governance' => [
         ['Administration', '/admin', 'users.view', 'settings'],
         ['Organization IAM', '/admin/iam', 'institutions.manage', 'building'],
+        ['IAM requests', '/admin/iam/requests', 'iam.requests', 'request'],
+        ['Access reviews', '/admin/iam/reviews', 'iam.requests', 'shield-check'],
         ['API clients', '/admin/api-clients', 'api.manage', 'api'],
     ],
 ];
@@ -39,7 +49,7 @@ $workspaceSections = [
     <header class="workspace-topbar">
         <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="workspace-sidebar" aria-expanded="false"><?= Icon::render('menu') ?><span>Menu</span></button>
         <div class="workspace-topbar__context"><span>Secure workspace</span><strong><?= View::escape((string) ($title ?? 'EasyHelp')) ?></strong></div>
-        <span class="prototype-label">Academic prototype</span>
+        <span class="prototype-label">Secure services</span>
     </header>
     <div class="sidebar-overlay" data-sidebar-overlay hidden></div>
     <aside class="workspace-sidebar" id="workspace-sidebar" aria-label="Staff workspace navigation">
@@ -52,7 +62,7 @@ $workspaceSections = [
         </div>
         <nav class="sidebar-nav nav-links" aria-label="Primary navigation">
             <?php foreach ($workspaceSections as $sectionLabel => $items): ?>
-                <?php $visibleItems = array_filter($items, static fn (array $item): bool => $item[2] === null || $can($item[2])); ?>
+                <?php $visibleItems = array_filter($items, static fn (array $item): bool => $canAccess($item[2])); ?>
                 <?php if ($visibleItems): ?>
                     <section class="sidebar-group">
                         <h2><?= View::escape($sectionLabel) ?></h2>
@@ -84,7 +94,7 @@ $workspaceSections = [
                 <span class="brand__mark brand__mark--logo" aria-hidden="true"><img class="brand__logo" src="<?= View::escape(Url::to('/public/assets/images/easyhelp-logo.png')) ?>" alt=""></span>
                 <span><span class="brand__title">EasyHelp</span><span class="brand__subtitle">Civil Registration Management Information System</span></span>
             </a>
-            <span class="prototype-label">Academic prototype</span>
+            <span class="prototype-label">Secure services</span>
         </div>
         <nav class="primary-nav" aria-label="Primary navigation">
             <div class="shell"><details class="nav-disclosure" open><summary>Menu <span aria-hidden="true">☰</span></summary><div class="nav-links">
